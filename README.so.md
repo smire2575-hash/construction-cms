@@ -10,8 +10,8 @@
 
 ![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP_8-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
@@ -27,7 +27,7 @@
 
 **CMS (Construction Management System)** waa **ERP loogu talagalay shirkadaha dhismaha** oo lagu dhisay React. Wuxuu leeyahay **24 module**, dashboard, foomam, jadwalo la raadin karo, CSV export iyo laba hab: **Shirkad** iyo **Super Admin**.
 
-**Supabase** ayaa bixiya login-ka, database-ka PostgreSQL, xakamaynta xogta shirkad kasta (row-level security) iyo kaydinta faylasha gaarka ah. Haddii Supabase aan la xirin, app-ku wuxuu ku shaqeeyaa **demo mode** oo browser-ka oo keliya ah.
+**API PHP ah** iyo database **MySQL** ah ayaa bixiya login-ka, kaydinta xogta iyo xakamaynta shirkad kasta: codsi kasta waxaa la hubiyaa in isticmaaluhu ka tirsan yahay shirkadda iyo in module-ku furan yahay. Haddii API-ga aan la dejin, app-ku wuxuu ku shaqeeyaa **demo mode** oo browser-ka oo keliya ah.
 
 ---
 
@@ -47,13 +47,13 @@
 <img src="assets/headings/so-04.svg" alt="✨ Waxa Uu Qabto" height="76">
 
 <img src="assets/headings/so-05.svg" alt="🏢 Shirkadaha & Gelitaanka" height="52">
-- 🔐 Is-diiwaangelin iyo login email iyo password ah (Supabase Auth)
+- 🔐 Is-diiwaangelin iyo login email iyo password ah (PHP, password-yo hash ah, token dhaca)
 - 🏗️ Samee shirkad, maamul profile-keeda, laamaheeda iyo module-yada ay isticmaali karto
 - 🎁 Milkiilaha shirkadda ugu horreysa wuxuu helaa **14 maalmood oo tijaabo ah** oo 24-ka module oo dhan ah
 - 👑 Qalabka **Super Admin**: liiska shirkadaha, dejinta platform-ka iyo qiimaha module-yada
 
 <img src="assets/headings/so-06.svg" alt="💰 Iibka & Kaydka" height="52">
-- 🛒 Iib kasta waxaa diiwaangeliya function PostgreSQL ah oo hubiya kaydka, ka jara, oo iibka kaydiya **hal transaction gudihiis**
+- 🛒 Iib kasta waxaa API-ga PHP ku diiwaangeliyaa **hal transaction MySQL ah**: alaabta wuu xiraa, kaydka hubiyaa, ka jaraa, oo iibka kaydiyaa
 - 📦 Alaab, kayd, iibsasho iyo kharashyo
 - 🖥️ Demo Point of Sale (lacag-qaadasho)
 - 📒 Xisaabaad: faa'iido iyo khasaare iyo journal entry iib kasta
@@ -64,9 +64,9 @@
 - ✅ Hawlo, xiriirro, shaqaale, laamo iyo diiwaanno module kasta
 
 <img src="assets/headings/so-08.svg" alt="🔒 Ammaanka" height="52">
-- 🛡️ **Row-level security**: isticmaale kastaa wuxuu arkaa oo keliya shirkadaha uu ka tirsan yahay iyo module-yada loo oggol yahay
-- 🗄️ Kayd faylal gaar ah (private bucket)
-- 🚫 Furaha `service_role` weligiis lama geliyo frontend-ka
+- 🛡️ **Kala-saarista shirkadaha**: API-gu wuxuu soo celiyaa oo keliya xogta shirkadaha isticmaaluhu ka tirsan yahay iyo module-yada furan
+- 🔑 Password-yada waxaa lagu kaydiyaa `password_hash`; token-ada login-ka waa hash, waqtina way dhacaan
+- 🧱 SQL kasta wuxuu isticmaalaa prepared statements
 
 ---
 
@@ -75,8 +75,8 @@
 | Qaybta | Tiknoolajiyada |
 |---|---|
 | 🎨 Frontend | React 19, Vite, Lucide icons |
-| 🗄️ Database & Login | Supabase (PostgreSQL, Auth, Storage, RLS) |
-| ⚙️ Backend API | Node.js (`CMS_System_Project_Expanded_v0.3/backend`) |
+| 🗄️ Database | MySQL / MariaDB (XAMPP) |
+| ⚙️ Backend API | PHP 8 (`backend-php/index.php`) |
 | 💾 Demo mode | `localStorage` ee browser-ka |
 
 ---
@@ -92,30 +92,43 @@ Fur 👉 http://localhost:5174/
 
 ---
 
-<img src="assets/headings/so-11.svg" alt="🔌 Ku Xir Supabase" height="76">
+<img src="assets/headings/so-11.svg" alt="🔌 Ku Xir PHP + MySQL" height="76">
 
-1. 🆕 Samee project Supabase ah.
-2. 🗄️ Supabase **SQL Editor**-ka ku shid faylka [`supabase/schema.sql`](./supabase/schema.sql) oo dhan. Wuxuu sameeyaa jadwalada, functions-ka, xeerarka row-level security, qiimaha bilowga ee module-yada iyo kaydka faylasha. Haddii mar kale la shido, xeerarka ayuu cusbooneysiiyaa, xogta jirtana wuu ilaaliyaa.
-3. 🔗 **Authentication → URL Configuration**, ku dar `http://localhost:5174` iyo `http://127.0.0.1:5174` sidii redirect URLs.
-4. 🔑 `.env.example` u koobi `.env.local`, kadib geli URL-ka project-ka iyo furaha **publishable**. Furaha `service_role` weligaa ha gelin frontend-ka.
-5. ▶️ Dib u shid `npm run dev`, samee account, gal, kadib samee shirkaddaada ugu horreysa.
+**Waxa loo baahan yahay:** [XAMPP](https://www.apachefriends.org/) (PHP 8 + MySQL) iyo Node.js.
 
-👑 Si account la isku halleyn karo loo siiyo qalabka Super Admin, SQL Editor-ka ka dhig `profiles.is_platform_admin = true`.
+1. ▶️ Fur **XAMPP Control Panel** oo shid **MySQL**.
+2. 🗄️ Samee database-ka iyo jadwalada:
+   ```powershell
+   C:\xampp\php\php.exe backend-php\install.php
+   ```
+3. 👑 (Ikhtiyaari) Samee account Super Admin ah:
+   ```powershell
+   C:\xampp\php\php.exe backend-php\install.php admin adiga@example.com "PasswordAdag" "Magacaaga"
+   ```
+4. ⚙️ `.env.example` u koobi `.env.local` (waxaa ku jira `VITE_API_URL=/api`). Haddii user-ka ama password-ka MySQL-kaagu aanu ahayn kan XAMPP, `backend-php/.env.example` u koobi `backend-php/.env` oo wax ka beddel.
+5. 🚀 Laba terminal ku shid API-ga PHP iyo website-ka:
+   ```powershell
+   C:\xampp\php\php.exe -S 127.0.0.1:8000 backend-php\index.php
+   ```
+   ```powershell
+   npm run dev
+   ```
+6. 🌐 Fur http://localhost:5174/, samee account, gal, kadib samee shirkaddaada ugu horreysa.
 
 ---
 
 <img src="assets/headings/so-12.svg" alt="💾 Demo Mode" height="76">
 
-Marka Supabase aan la dejin, xogta demo-ga waxay ku kaydsantaa `localStorage` ee browser-kan. Lama wadaago isticmaaleyaal ama qalab kale, mana aha ilaalin ammaan. Waxaad ka tirtiri kartaa dejinta xogta bogga (site data) ee browser-kaaga.
+Marka `VITE_API_URL` aan la dejin, xogta demo-ga waxay ku kaydsantaa `localStorage` ee browser-kan. Lama wadaago isticmaaleyaal ama qalab kale, mana aha ilaalin ammaan. Waxaad ka tirtiri kartaa dejinta xogta bogga (site data) ee browser-kaaga.
 
 ---
 
 <img src="assets/headings/so-13.svg" alt="🚧 Qorshaha Horumarka" height="76">
 
-- [x] 🔐 Login iyo is-diiwaangelin Supabase
+- [x] 🔐 Login iyo is-diiwaangelin PHP
 - [x] 🏢 Shirkado, gelitaanka module-yada iyo dejinta platform-ka
 - [x] 🛒 Iib hal transaction ah oo kaydka ka jara
-- [x] 💾 Kaydinta Supabase: alaab, xiriirro, iib, iibsasho, kharash, hawlo, shaqaale iyo laamo
+- [x] 💾 Kaydinta MySQL: alaab, xiriirro, iib, iibsasho, kharash, hawlo, shaqaale iyo laamo
 - [ ] 📄 Shaashadda soo gelinta dukumentiyada
 - [ ] 💳 Biilal iyo lacag-bixin
 - [ ] ✉️ Martiqaadka shaqaalaha iyo shaashadda oggolaanshaha oo dhammaystiran

@@ -10,8 +10,8 @@
 
 ![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP_8-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
@@ -27,7 +27,7 @@
 
 **CMS (Construction Management System)** is a React **ERP for construction companies**. It has **24 modules**, a dashboard, forms, searchable tables, CSV export, and two modes: **Company** and **Super Admin**.
 
-**Supabase** provides login, the PostgreSQL database, per-company data access (row-level security) and private file storage. Without Supabase settings, the app runs in a **browser-only demo mode**.
+A **PHP API** with a **MySQL** database provides login, data storage and per-company access control: every request is checked against the user's company membership and enabled modules. Without the API setting, the app runs in a **browser-only demo mode**.
 
 ---
 
@@ -47,13 +47,13 @@
 <img src="assets/headings/en-04.svg" alt="✨ Features" height="76">
 
 <img src="assets/headings/en-05.svg" alt="🏢 Companies & Access" height="52">
-- 🔐 Email and password registration and login (Supabase Auth)
+- 🔐 Email and password registration and login (PHP, hashed passwords, expiring tokens)
 - 🏗️ Create a company, manage its profile, branches and module access
 - 🎁 The first company owner gets a **14-day trial** of all 24 modules
 - 👑 **Super Admin** tools: company list, platform settings and module prices
 
 <img src="assets/headings/en-06.svg" alt="💰 Sales & Stock" height="52">
-- 🛒 Sales are recorded by a PostgreSQL function that checks stock, deducts it and saves the sale **in one transaction**
+- 🛒 Each sale is recorded by the PHP API in **one MySQL transaction**: it locks the product, checks stock, deducts it and saves the sale
 - 📦 Products, stock, purchases and expenses
 - 🖥️ Point of Sale demo checkout
 - 📒 Accounting: profit and loss view and a journal entry for each sale
@@ -64,9 +64,9 @@
 - ✅ Tasks, contacts, employees, branches and records for every module
 
 <img src="assets/headings/en-08.svg" alt="🔒 Security" height="52">
-- 🛡️ **Row-level security**: each user sees only the companies they belong to and the modules they can use
-- 🗄️ Private file storage bucket
-- 🚫 No `service_role` key is ever placed in the frontend
+- 🛡️ **Company isolation**: the API only returns data for companies the user belongs to and modules that are enabled
+- 🔑 Passwords are stored with `password_hash`; login tokens are stored hashed and expire
+- 🧱 All SQL uses prepared statements
 
 ---
 
@@ -75,8 +75,8 @@
 | Layer | Technology |
 |---|---|
 | 🎨 Frontend | React 19, Vite, Lucide icons |
-| 🗄️ Database & Auth | Supabase (PostgreSQL, Auth, Storage, RLS) |
-| ⚙️ Backend API | Node.js (`CMS_System_Project_Expanded_v0.3/backend`) |
+| 🗄️ Database | MySQL / MariaDB (XAMPP) |
+| ⚙️ Backend API | PHP 8 (`backend-php/index.php`) |
 | 💾 Demo mode | Browser `localStorage` |
 
 ---
@@ -92,30 +92,43 @@ Open 👉 http://localhost:5174/
 
 ---
 
-<img src="assets/headings/en-11.svg" alt="🔌 Connect Supabase" height="76">
+<img src="assets/headings/en-11.svg" alt="🔌 Connect PHP + MySQL" height="76">
 
-1. 🆕 Create a Supabase project.
-2. 🗄️ In the Supabase **SQL Editor**, run the full [`supabase/schema.sql`](./supabase/schema.sql). It creates the tables, functions, row-level security policies, starter module prices and the private storage bucket. Running it again updates the policies and keeps existing data.
-3. 🔗 In **Authentication → URL Configuration**, add `http://localhost:5174` and `http://127.0.0.1:5174` as redirect URLs.
-4. 🔑 Copy `.env.example` to `.env.local` and set the project URL and the **publishable** key. Never put a `service_role` key in frontend variables.
-5. ▶️ Restart `npm run dev`, create an account, sign in and create your first company.
+**Requirements:** [XAMPP](https://www.apachefriends.org/) (PHP 8 + MySQL) and Node.js.
 
-👑 To give a trusted account Super Admin tools, set its `profiles.is_platform_admin` to `true` in the SQL Editor.
+1. ▶️ Open the **XAMPP Control Panel** and start **MySQL**.
+2. 🗄️ Create the database and tables:
+   ```powershell
+   C:\xampp\php\php.exe backend-php\install.php
+   ```
+3. 👑 (Optional) Create a Super Admin account:
+   ```powershell
+   C:\xampp\php\php.exe backend-php\install.php admin you@example.com "YourStrongPassword" "Your Name"
+   ```
+4. ⚙️ Copy `.env.example` to `.env.local` (it contains `VITE_API_URL=/api`). If your MySQL user or password is not the XAMPP default, copy `backend-php/.env.example` to `backend-php/.env` and edit it.
+5. 🚀 Start the PHP API and the website in two terminals:
+   ```powershell
+   C:\xampp\php\php.exe -S 127.0.0.1:8000 backend-php\index.php
+   ```
+   ```powershell
+   npm run dev
+   ```
+6. 🌐 Open http://localhost:5174/, create an account, sign in and create your first company.
 
 ---
 
 <img src="assets/headings/en-12.svg" alt="💾 Demo Mode" height="76">
 
-When the Supabase variables are missing, demo data is saved in this browser's `localStorage`. It is not shared between users or devices, and it is **not** a security boundary. Clear it from your browser's site-data settings.
+When `VITE_API_URL` is not set, demo data is saved in this browser's `localStorage`. It is not shared between users or devices, and it is **not** a security boundary. Clear it from your browser's site-data settings.
 
 ---
 
 <img src="assets/headings/en-13.svg" alt="🚧 Roadmap" height="76">
 
-- [x] 🔐 Supabase login and registration
+- [x] 🔐 PHP login and registration
 - [x] 🏢 Companies, module access and platform settings
 - [x] 🛒 Atomic sales with stock deduction
-- [x] 💾 Supabase storage for products, contacts, sales, purchases, expenses, tasks, employees and branches
+- [x] 💾 MySQL storage for products, contacts, sales, purchases, expenses, tasks, employees and branches
 - [ ] 📄 Document upload screen
 - [ ] 💳 Billing and payment processing
 - [ ] ✉️ Employee invitations and full permissions UI

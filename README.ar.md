@@ -10,8 +10,8 @@
 
 ![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP_8-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
@@ -29,7 +29,7 @@
 
 **CMS (نظام إدارة البناء)** هو **نظام ERP لشركات البناء** مبني بـ React. يضم **24 وحدة** ولوحة تحكم ونماذج وجداول قابلة للبحث وتصدير CSV، ويعمل بوضعين: **الشركة** و**المدير العام (Super Admin)**.
 
-توفر **Supabase** تسجيل الدخول وقاعدة بيانات PostgreSQL والتحكم في وصول كل شركة إلى بياناتها (Row-Level Security) وتخزين الملفات الخاص. وبدون إعدادات Supabase يعمل التطبيق في **وضع تجريبي داخل المتصفح فقط**.
+توفر **واجهة PHP** مع قاعدة بيانات **MySQL** تسجيل الدخول وحفظ البيانات والتحكم في وصول كل شركة: يتم التحقق من كل طلب بأن المستخدم عضو في الشركة وأن الوحدة مفعّلة. وبدون إعداد الواجهة يعمل التطبيق في **وضع تجريبي داخل المتصفح فقط**.
 
 ---
 
@@ -49,13 +49,13 @@
 <img src="assets/headings/ar-04.svg" alt="✨ المزايا" height="76">
 
 <img src="assets/headings/ar-05.svg" alt="🏢 الشركات والصلاحيات" height="52">
-- 🔐 التسجيل وتسجيل الدخول بالبريد الإلكتروني وكلمة المرور (Supabase Auth)
+- 🔐 التسجيل وتسجيل الدخول بالبريد الإلكتروني وكلمة المرور (PHP، كلمات مرور مشفرة، رموز دخول تنتهي صلاحيتها)
 - 🏗️ إنشاء شركة وإدارة ملفها وفروعها والوحدات المتاحة لها
 - 🎁 يحصل مالك أول شركة على **فترة تجريبية لمدة 14 يومًا** لجميع الوحدات الـ 24
 - 👑 أدوات **المدير العام**: قائمة الشركات وإعدادات المنصة وأسعار الوحدات
 
 <img src="assets/headings/ar-06.svg" alt="💰 المبيعات والمخزون" height="52">
-- 🛒 تُسجَّل كل عملية بيع عبر دالة PostgreSQL تتحقق من المخزون وتخصمه وتحفظ البيع **في معاملة واحدة**
+- 🛒 تُسجَّل كل عملية بيع عبر واجهة PHP في **معاملة MySQL واحدة**: تقفل المنتج وتتحقق من المخزون وتخصمه وتحفظ البيع
 - 📦 المنتجات والمخزون والمشتريات والمصروفات
 - 🖥️ نقطة بيع تجريبية
 - 📒 المحاسبة: عرض الأرباح والخسائر وقيد يومية لكل عملية بيع
@@ -66,9 +66,9 @@
 - ✅ المهام وجهات الاتصال والموظفون والفروع وسجلات لكل وحدة
 
 <img src="assets/headings/ar-08.svg" alt="🔒 الأمان" height="52">
-- 🛡️ **أمان على مستوى الصفوف**: يرى كل مستخدم الشركات التي ينتمي إليها والوحدات المسموح بها فقط
-- 🗄️ مساحة تخزين خاصة للملفات
-- 🚫 لا يوضع مفتاح `service_role` في الواجهة الأمامية أبدًا
+- 🛡️ **عزل الشركات**: لا تعيد الواجهة إلا بيانات الشركات التي ينتمي إليها المستخدم والوحدات المفعّلة
+- 🔑 تُحفظ كلمات المرور باستخدام `password_hash`، وتُخزَّن رموز الدخول مشفرة وتنتهي صلاحيتها
+- 🧱 جميع استعلامات SQL تستخدم العبارات المُعدّة (prepared statements)
 
 ---
 
@@ -77,8 +77,8 @@
 | الطبقة | التقنية |
 |---|---|
 | 🎨 الواجهة | React 19، Vite، أيقونات Lucide |
-| 🗄️ قاعدة البيانات والدخول | Supabase (PostgreSQL، Auth، Storage، RLS) |
-| ⚙️ واجهة الخادم | Node.js (`CMS_System_Project_Expanded_v0.3/backend`) |
+| 🗄️ قاعدة البيانات | MySQL / MariaDB (XAMPP) |
+| ⚙️ واجهة الخادم | PHP 8 (`backend-php/index.php`) |
 | 💾 الوضع التجريبي | `localStorage` في المتصفح |
 
 ---
@@ -98,30 +98,62 @@ npm run dev
 
 ---
 
-<img src="assets/headings/ar-11.svg" alt="🔌 ربط Supabase" height="76">
+<img src="assets/headings/ar-11.svg" alt="🔌 ربط PHP و MySQL" height="76">
 
-1. 🆕 أنشئ مشروعًا على Supabase.
-2. 🗄️ في **SQL Editor** شغّل الملف الكامل [`supabase/schema.sql`](./supabase/schema.sql). يُنشئ الجداول والدوال وسياسات الأمان وأسعار الوحدات الأولية ومساحة التخزين الخاصة. إعادة تشغيله تحدّث السياسات وتحافظ على البيانات الموجودة.
-3. 🔗 في **Authentication → URL Configuration** أضف `http://localhost:5174` و `http://127.0.0.1:5174` كعناوين إعادة توجيه.
-4. 🔑 انسخ `.env.example` إلى `.env.local` وضع رابط المشروع والمفتاح **العام (publishable)**. لا تضع مفتاح `service_role` في متغيرات الواجهة أبدًا.
-5. ▶️ أعد تشغيل `npm run dev`، وأنشئ حسابًا، وسجّل الدخول، ثم أنشئ شركتك الأولى.
+**المتطلبات:** [XAMPP](https://www.apachefriends.org/) (PHP 8 + MySQL) و Node.js.
 
-👑 لمنح حساب موثوق أدوات المدير العام، اجعل `profiles.is_platform_admin = true` من SQL Editor.
+1. ▶️ افتح **XAMPP Control Panel** وشغّل **MySQL**.
+2. 🗄️ أنشئ قاعدة البيانات والجداول:
+
+</div>
+
+```powershell
+C:\xampp\php\php.exe backend-php\install.php
+```
+
+<div dir="rtl">
+
+3. 👑 (اختياري) أنشئ حساب المدير العام:
+
+</div>
+
+```powershell
+C:\xampp\php\php.exe backend-php\install.php admin you@example.com "YourStrongPassword" "Your Name"
+```
+
+<div dir="rtl">
+
+4. ⚙️ انسخ `.env.example` إلى `.env.local` (يحتوي على `VITE_API_URL=/api`). إذا كان مستخدم MySQL أو كلمة مروره مختلفين عن إعداد XAMPP الافتراضي، انسخ `backend-php/.env.example` إلى `backend-php/.env` وعدّله.
+5. 🚀 شغّل واجهة PHP والموقع في نافذتين:
+
+</div>
+
+```powershell
+C:\xampp\php\php.exe -S 127.0.0.1:8000 backend-php\index.php
+```
+
+```powershell
+npm run dev
+```
+
+<div dir="rtl">
+
+6. 🌐 افتح http://localhost:5174/ وأنشئ حسابًا وسجّل الدخول ثم أنشئ شركتك الأولى.
 
 ---
 
 <img src="assets/headings/ar-12.svg" alt="💾 الوضع التجريبي" height="76">
 
-عند غياب متغيرات Supabase تُحفظ البيانات التجريبية في `localStorage` لهذا المتصفح. لا تتم مشاركتها بين المستخدمين أو الأجهزة، وهي **ليست** حدًا أمنيًا. يمكنك حذفها من إعدادات بيانات الموقع في المتصفح.
+عند غياب `VITE_API_URL` تُحفظ البيانات التجريبية في `localStorage` لهذا المتصفح. لا تتم مشاركتها بين المستخدمين أو الأجهزة، وهي **ليست** حدًا أمنيًا. يمكنك حذفها من إعدادات بيانات الموقع في المتصفح.
 
 ---
 
 <img src="assets/headings/ar-13.svg" alt="🚧 خطة التطوير" height="76">
 
-- [x] 🔐 تسجيل الدخول والتسجيل عبر Supabase
+- [x] 🔐 تسجيل الدخول والتسجيل عبر PHP
 - [x] 🏢 الشركات وصلاحيات الوحدات وإعدادات المنصة
 - [x] 🛒 بيع في معاملة واحدة مع خصم المخزون
-- [x] 💾 حفظ المنتجات وجهات الاتصال والمبيعات والمشتريات والمصروفات والمهام والموظفين والفروع في Supabase
+- [x] 💾 حفظ المنتجات وجهات الاتصال والمبيعات والمشتريات والمصروفات والمهام والموظفين والفروع في MySQL
 - [ ] 📄 شاشة رفع المستندات
 - [ ] 💳 الفوترة ومعالجة المدفوعات
 - [ ] ✉️ دعوات الموظفين وواجهة صلاحيات كاملة

@@ -25,7 +25,7 @@
   <circle class="halo" cx="866" cy="34" r="26"/>
   <circle class="ring" cx="866" cy="34" r="26"/>
   <text class="e" x="866" y="34" text-anchor="middle" dominant-baseline="central">🔌</text>
-  <text class="t" direction="rtl" unicode-bidi="embed" x="818" y="34" text-anchor="start" dominant-baseline="central" fill="url(#g)">ربط Supabase</text>
+  <text class="t" direction="rtl" unicode-bidi="embed" x="818" y="34" text-anchor="start" dominant-baseline="central" fill="url(#g)">ربط PHP و MySQL</text>
   <line class="base" x1="0" y1="70" x2="900" y2="70"/>
   <rect class="sweep" x="0" y="68.5" width="405" height="3" rx="1.5" fill="url(#ln)" filter="url(#glow)"/>
 </svg>
