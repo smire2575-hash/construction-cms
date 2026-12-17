@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="52" viewBox="0 0 760 52">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e879f9"/><stop offset="0.5" stop-color="#22d3ee"/><stop offset="1" stop-color="#e879f9"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="4s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e879f9" stop-opacity="0"/><stop offset="0.5" stop-color="#22d3ee"/><stop offset="1" stop-color="#e879f9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      .t { font: 800 24px 'Segoe UI', Inter, Arial, sans-serif; opacity: 0; animation: in .9s ease-out .2s forwards; }
+      .e { font-size: 20px; transform-origin: 26px 24px; animation: bob 2.6s ease-in-out infinite; }
+      .ring { fill: none; stroke: url(#g); stroke-width: 2.5; stroke-dasharray: 22 10; transform-origin: 26px 24px; animation: spin 6s linear infinite; filter: url(#glow); }
+      .halo { fill: #e879f9; opacity: .15; transform-origin: 26px 24px; animation: pulse 2.6s ease-in-out infinite; }
+      .base { stroke: #e879f9; stroke-opacity: .18; stroke-width: 2; }
+      .sweep { animation: sweep 3.5s ease-in-out infinite; }
+      @keyframes in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+      @keyframes bob { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.08); } }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes pulse { 0%,100% { transform: scale(.85); opacity: .1; } 50% { transform: scale(1.15); opacity: .28; } }
+      @keyframes sweep { 0% { transform: translateX(-760px); } 100% { transform: translateX(760px); } }
+    </style>
+  </defs>
+  <circle class="halo" cx="26" cy="24" r="18"/>
+  <circle class="ring" cx="26" cy="24" r="18"/>
+  <text class="e" x="26" y="24" text-anchor="middle" dominant-baseline="central">🏢</text>
+  <text class="t" x="66" y="24" text-anchor="start" dominant-baseline="central" fill="url(#g)">Shirkadaha &amp; Gelitaanka</text>
+  <line class="base" x1="0" y1="46" x2="760" y2="46"/>
+  <rect class="sweep" x="0" y="44.5" width="342" height="3" rx="1.5" fill="url(#ln)" filter="url(#glow)"/>
+</svg>
